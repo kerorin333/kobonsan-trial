@@ -9,7 +9,7 @@ let active = 'summary';
 function load() { try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { ...initial }; } }
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 function yen(n) { return `¥${Math.round(Number(n) || 0).toLocaleString('ja-JP')}`; }
-function esc(s) { return String(s ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\\"':'&quot;'}[c] || c)); }
+function esc(s) { return String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] || c)); }
 function fiscalTransactions() { return state.transactions; }
 function totals() { return fiscalTransactions().reduce((r, t) => { const amount = Number(t.amount) || 0; if (t.kind === 'income') r.income += amount; else r.expense += amount; return r; }, { income: 0, expense: 0 }); }
 function render() {
